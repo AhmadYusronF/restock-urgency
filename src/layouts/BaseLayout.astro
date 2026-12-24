@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  isSubpage?: boolean;
+}
+
+const {
+  title,
+  description,
+  isSubpage = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#151613" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ready');
+      }
+    </script>
+  </head>
+  <body class="bg-[#151613] text-[#E5E7DF] antialiased">
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-[#B5CC45] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#151613]"
+    >
+      Lewati ke konten utama
+    </a>
+
+    <Header isSubpage={isSubpage} />
+
+    <main id="konten-utama">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "restock-urgency-landing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/commissioner": "^5.2.5",
+    "@fontsource/crimson-pro": "^5.2.5",
+    "@fontsource/spline-sans-mono": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.0",
+    "gsap": "^3.12.7",
+    "lenis": "^1.2.3",
+    "tailwindcss": "^4.1.4"
+  }
+}

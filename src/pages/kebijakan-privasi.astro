@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/s04-static';
+---
+
+<BaseLayout
+  title="Kebijakan Privasi — Restock Urgency"
+  description="Kebijakan Privasi untuk ekosistem Restock Urgency."
+  isSubpage={true}
+>
+  <section class="band-paper min-h-[75vh] bg-[#F6F4EC] pt-28 pb-20 text-[#1E201B]">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-10">
+      <a
+        href="/"
+        class="mb-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#1F5E34] underline underline-offset-4"
+      >
+        ← Kembali ke Beranda
+      </a>
+
+      <h1 class="mb-3 font-serif text-4xl font-bold tracking-tight text-[#1E201B]">
+        Kebijakan Privasi
+      </h1>
+
+      <div class="space-y-8 border-t border-[#D6D2C4] pt-8 text-sm leading-relaxed text-[#4E5246]">
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            1. Tanpa Akun, Cookie, atau Pelacakan
+          </h2>
+          <p>
+            Situs publik <strong class="font-semibold text-[#1E201B]">{SITE_META.productName}</strong>
+            disajikan sebagai halaman statis. Tidak ada pendaftaran akun, tidak ada basis data
+            cloud, tidak ada cookie pelacakan, dan tidak ada analitik pihak ketiga.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            2. Penyimpanan Lokal pada Aplikasi Android
+          </h2>
+          <p>
+            Aplikasi Android bekerja sepenuhnya secara offline. Riwayat perhitungan disimpan
+            eksklusif di basis data SQLite lokal perangkat pengguna. Cadangan CSV dibuat dan
+            dikelola langsung oleh pengguna melalui pemilih berkas sistem.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            3. Anonimisasi Sampel Rujukan
+          </h2>
+          <p>
+            Data rujukan akademik (48 baris, 8 kategori) telah disamarkan menjadi kode
+            <code class="font-mono text-[#1E201B]">CAT_01</code>–<code class="font-mono text-[#1E201B]">CAT_08</code>
+            (termasuk <code class="font-mono text-[#1E201B]">CAT_05</code>) dan
+            <code class="font-mono text-[#1E201B]">Bulan 1</code>–<code class="font-mono text-[#1E201B]">Bulan 6</code>.
+            Tidak ada nama toko, alamat wilayah, pemasok, data pribadi, maupun nominal keuangan
+            yang dipublikasikan.
+          </p>
+        </section>
+
+        <section class="border border-[#D6D2C4] bg-[#EFEAE0] p-5">
+          <h2 class="mb-2 font-serif text-xl font-semibold text-[#1E201B]">
+            4. Log Server Hosting Dikelola Sponsor
+          </h2>
+          <p>
+            Ketika situs ini dipublikasikan pada penyedia hosting yang dikelola langsung oleh
+            Sponsor, penyedia tersebut dapat mencatat log akses teknis standar (seperti alamat IP,
+            waktu permintaan, dan agen peramban) sesuai kebijakan privasi penyedia terkait.
+          </p>
+          <p class="mt-3 font-mono text-xs text-[#1E201B]">
+            Penyedia Hosting: [Placeholder Penyedia Hosting]
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

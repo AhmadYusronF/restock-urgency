@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroPhoneFan from '../components/HeroPhoneFan.astro';
+import S04KineticStage from '../components/S04KineticStage.astro';
+import {
+  SITE_META,
+  FLOW_STEPS,
+  PARITY_METRICS,
+  TRANSPARENCY_ROWS,
+} from '../data/s04-static';
+---
+
+<BaseLayout
+  title="Restock Urgency — Sistem Pendukung Keputusan Takagi-Sugeno"
+  description="Ekosistem pendukung keputusan berbasis Zero-Order Takagi-Sugeno untuk membantu estimasi urgensi restock pakaian dan bal thrift."
+>
+  <!-- ===================================================================== -->
+  <!-- BAND 1: HERO (#151613 Dark Editorial, Asymmetric + 3-Phone Fan)       -->
+  <!-- ===================================================================== -->
+  <section
+    id="beranda"
+    class="relative min-h-[92svh] overflow-x-clip bg-[#151613] pt-24 pb-14 text-[#E5E7DF] sm:pt-28 lg:flex lg:items-center lg:pt-24 lg:pb-16"
+  >
+    <!-- Subtle architectural grid hairline background -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.06]"
+      aria-hidden="true"
+      style="background-image: linear-gradient(to right, #E5E7DF 1px, transparent 1px), linear-gradient(to bottom, #E5E7DF 1px, transparent 1px); background-size: 72px 72px;"
+    ></div>
+
+    <div class="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
+      <!-- Left: Editorial Headline + Natural Scope + 3 Doorway CTAs -->
+      <div class="lg:col-span-6">
+        <p
+          data-hero-reveal
+          class="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-[#B5CC45]"
+        >
+          Zero-Order Takagi-Sugeno · Offline-First · Open Source
+        </p>
+
+        <h1
+          data-hero-reveal
+          class="mb-6 font-serif text-4xl font-bold leading-[1.05] tracking-tight text-[#E5E7DF] sm:text-5xl lg:text-6xl"
+        >
+          Ukur urgensi restock<br />
+          secara <span class="text-[#B5CC45]">terukur</span> dan jujur.
+        </h1>
+
+        <p
+          data-hero-reveal
+          class="mb-4 max-w-xl text-base leading-relaxed text-[#E5E7DF]/85 sm:text-lg"
+        >
+          Empat input bilangan bulat, 81 aturan terkunci, satu skor 0–100 yang bisa diaudit —
+          konsisten di aplikasi Android offline dan laboratorium verifikasi Streamlit.
+        </p>
+
+        <p
+          data-hero-reveal
+          class="mb-8 border-l-2 border-[#303229] pl-3.5 text-xs leading-relaxed text-[#A4A899] sm:text-sm"
+        >
+          Dirancang khusus untuk kebutuhan restock pakaian &amp; bal thrift (<code class="font-mono text-[#E5E7DF]">pcs / pcs/bln</code>).
+        </p>
+
+        <!-- 3 Doorway CTAs -->
+        <div
+          data-hero-reveal
+          class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start"
+        >
+          <div class="flex flex-col gap-1.5">
+            <a
+              href="#unduh-apk"
+              class="inline-flex min-h-12 items-center justify-center gap-2 bg-[#B5CC45] px-5 py-3 text-sm font-semibold text-[#151613] transition-colors hover:bg-[#c6dc59]"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5V10.5M8 10.5L4.5 7M8 10.5L11.5 7M2.5 13H13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" />
+              </svg>
+              Unduh APK
+            </a>
+            <span class="font-mono text-[10.5px] text-[#A4A899]">
+              {SITE_META.deviceFloor}
+            </span>
+          </div>
+
+          <a
+            href="#penutup-cta"
+            class="inline-flex min-h-12 items-center justify-center gap-2 border border-[#303229] bg-[#1D1F1A] px-5 py-3 text-sm font-semibold text-[#E5E7DF] transition-colors hover:border-[#B5CC45] hover:text-[#B5CC45]"
+          >
+            Buka Lab Streamlit
+          </a>
+
+          <a
+            href="#paritas"
+            class="inline-flex min-h-12 items-center justify-center gap-1.5 px-3 py-3 text-sm font-medium text-[#E5E7DF]/85 underline decoration-[#303229] underline-offset-4 transition-colors hover:text-[#B5CC45] hover:decoration-[#B5CC45]"
+          >
+            Repositori
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Interactive 3-Phone Matte Android Fan -->
+      <div data-hero-reveal class="flex justify-center lg:col-span-6 lg:justify-end">
+        <HeroPhoneFan />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 2: EDITORIAL CONTEXT & 3-STEP FLOW (#F6F4EC Bone-White)          -->
+  <!-- ===================================================================== -->
+  <section
+    id="alur"
+    aria-labelledby="judul-alur"
+    class="band-paper border-t border-[#D6D2C4] bg-[#F6F4EC] text-[#1E201B]"
+  >
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
+      <div data-reveal class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-[#1F5E34]">
+            01 / Cara Kerja Deterministik
+          </p>
+          <h2
+            id="judul-alur"
+            class="font-serif text-3xl font-bold leading-tight tracking-tight text-[#1E201B] sm:text-4xl lg:text-5xl"
+          >
+            Tiga langkah ringkas tanpa kotak hitam.
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed text-[#4E5246] lg:col-span-5">
+          Dirancang untuk penjual ritel kecil dan peninjau akademik yang membutuhkan hasil
+          konsisten, dapat direproduksi ulang, dan mudah dijelaskan.
+        </p>
+      </div>
+
+      <!-- Hairline-separated horizontal Swiss rows (one-shot staggered reveal) -->
+      <div data-reveal-group class="border-t border-[#D6D2C4]">
+        {FLOW_STEPS.map((step) => (
+          <div data-reveal class="grid grid-cols-1 gap-4 border-b border-[#D6D2C4] py-8 md:grid-cols-12 md:items-baseline md:gap-8">
+            <div class="font-mono text-sm font-semibold text-[#1F5E34] font-tabular md:col-span-1">
+              {step.index}
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-[#1E201B] md:col-span-4">
+              {step.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-[#4E5246] md:col-span-5">
+              {step.summary}
+            </p>
+            <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#1E201B] md:col-span-2 md:text-right">
+              {step.meta}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 3: PINNED S04 KINETIC SCROLLYTELLING STAGE (#151613 Dark)        -->
+  <!-- ===================================================================== -->
+  <S04KineticStage />
+
+  <!-- ===================================================================== -->
+  <!-- BAND 4: FULL-WIDTH 4-COLUMN PARITY STRIP (#F6F4EC Bone-White)         -->
+  <!-- ===================================================================== -->
+  <section
+    id="paritas"
+    aria-labelledby="judul-paritas"
+    class="band-paper border-t border-[#D6D2C4] bg-[#F6F4EC] text-[#1E201B]"
+  >
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
+      <div data-reveal class="mb-12 flex flex-col gap-4 border-b border-[#D6D2C4] pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-[#1F5E34]">
+            03 / Paritas &amp; Validasi Lintas Platform
+          </p>
+          <h2
+            id="judul-paritas"
+            class="font-serif text-3xl font-bold leading-tight tracking-tight text-[#1E201B] sm:text-4xl lg:text-5xl"
+          >
+            Satu paket aturan, dua mesin identik.
+          </h2>
+        </div>
+        <p class="max-w-md text-sm leading-relaxed text-[#4E5246]">
+          Aplikasi Android dan Lab Streamlit membaca definisi aturan yang sama dan diuji terhadap
+          15 sampel emas agar skor selalu konsisten.
+        </p>
+      </div>
+
+      <!-- Full-width 4-column hairline row (2x2 on mobile) -->
+      <div data-reveal-group class="grid grid-cols-2 border-t border-l border-[#D6D2C4] lg:grid-cols-4">
+        {PARITY_METRICS.map((m) => (
+          <div data-reveal class="border-r border-b border-[#D6D2C4] p-6 sm:p-8">
+            <p class="font-serif text-4xl font-bold tracking-tight text-[#1E201B] font-tabular sm:text-5xl lg:text-[3.5rem]">
+              {m.value}
+            </p>
+            <p class="mt-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#1F5E34]">
+              {m.label}
+            </p>
+            <p class="mt-2 text-xs leading-relaxed text-[#4E5246] sm:text-sm">
+              {m.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- Quiet single-line monospace reference bar underneath -->
+      <div data-reveal class="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#D6D2C4] pb-4 font-mono text-xs text-[#4E5246]">
+        <span>
+          <strong class="font-medium text-[#1E201B]">rules_sugeno_v2.json</strong> · {SITE_META.rulePackVersion} · SHA-256
+        </span>
+        <a
+          href="#penutup-cta"
+          class="font-medium text-[#1F5E34] underline decoration-[#1F5E34]/40 underline-offset-4 transition-colors hover:text-[#151613] hover:decoration-[#151613]"
+        >
+          Verifikasi di Lab Streamlit →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 5: TRANSPARANSI & BATASAN JUJUR (#F6F4EC -> #EFEAE0)             -->
+  <!-- ===================================================================== -->
+  <section
+    id="transparansi"
+    aria-labelledby="judul-transparansi"
+    class="band-paper border-t border-[#D6D2C4] bg-gradient-to-b from-[#F6F4EC] to-[#EFEAE0] text-[#1E201B]"
+  >
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-24">
+      <div data-reveal class="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p class="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-[#1F5E34]">
+            04 / Transparansi &amp; Batasan Jujur
+          </p>
+          <h2
+            id="judul-transparansi"
+            class="font-serif text-3xl font-bold leading-tight tracking-tight text-[#1E201B] sm:text-4xl lg:text-5xl"
+          >
+            Cakupan nyata, bukan klaim berlebih.
+          </h2>
+        </div>
+        <p class="text-sm leading-relaxed text-[#4E5246] lg:col-span-5">
+          Setiap angka kelangkaan sampel, aturan bertanda khusus, batasan domain, dan kebijakan
+          anonimisasi ditampilkan terbuka agar pengguna memahami batas kepercayaan sistem.
+        </p>
+      </div>
+
+      <!-- Tabular Ledger (one-shot staggered reveal) -->
+      <div data-reveal-group class="border-t border-[#D6D2C4]">
+        {TRANSPARENCY_ROWS.map((row) => (
+          <div data-reveal class="grid grid-cols-1 gap-3 border-b border-[#D6D2C4] py-6 md:grid-cols-12 md:items-baseline md:gap-6">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 md:col-span-3">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-[#4E5246]">
+                {row.category}
+              </span>
+              <span
+                class={`font-mono text-xl font-semibold font-tabular ${
+                  row.tone === 'warning'
+                    ? 'text-[#7A4F08]'
+                    : row.tone === 'green'
+                      ? 'text-[#1F5E34]'
+                      : 'text-[#1E201B]'
+                }`}
+              >
+                {row.metric}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-xl font-semibold text-[#1E201B] md:col-span-4">
+              {row.title}
+            </h3>
+
+            <p class="text-sm leading-relaxed text-[#4E5246] md:col-span-5">
+              {row.note}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAND 6: CLOSING SPLIT CTA (#151613 Dark — leads into legal Footer)    -->
+  <!-- ===================================================================== -->
+  <section
+    id="penutup-cta"
+    aria-labelledby="judul-penutup"
+    class="border-t border-[#303229] bg-[#151613] text-[#E5E7DF]"
+  >
+    <div
+      id="unduh-apk"
+      class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10 lg:py-24"
+    >
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div data-reveal class="lg:col-span-7">
+          <p class="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-[#B5CC45]">
+            05 / Mulai Mencoba
+          </p>
+          <h2
+            id="judul-penutup"
+            class="font-serif text-3xl font-bold leading-tight tracking-tight text-[#E5E7DF] sm:text-4xl lg:text-5xl"
+          >
+            Pilih permukaan sesuai kebutuhan Anda.
+          </h2>
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-[#A4A899]">
+            Gunakan aplikasi Android untuk pencatatan offline harian, atau buka Lab Streamlit
+            untuk membedah grafik keanggotaan dan evaluasi 33:15 secara mendalam.
+          </p>
+        </div>
+
+        <div data-reveal-group class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
+          <div data-reveal class="border border-[#303229] bg-[#1D1F1A] p-5">
+            <p class="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B5CC45]">
+              Klien Mobile Offline
+            </p>
+            <h3 class="mb-2 font-serif text-xl font-semibold text-[#E5E7DF]">
+              Aplikasi Android
+            </h3>
+            <p class="mb-4 text-xs leading-relaxed text-[#A4A899]">
+              Penyimpanan riwayat SQLite lokal &amp; cadangan CSV mandiri di perangkat.
+            </p>
+            <span class="inline-flex min-h-11 w-full items-center justify-center bg-[#B5CC45] px-4 text-xs font-semibold text-[#151613]">
+              Tautan Rilis APK (GitHub)
+            </span>
+            <p class="mt-2 text-center font-mono text-[10.5px] text-[#A4A899]">
+              {SITE_META.deviceFloor}
+            </p>
+          </div>
+
+          <div data-reveal class="border border-[#303229] bg-[#1D1F1A] p-5">
+            <p class="mb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#A4A899]">
+              Verifikasi Akademik
+            </p>
+            <h3 class="mb-2 font-serif text-xl font-semibold text-[#E5E7DF]">
+              Lab Streamlit
+            </h3>
+            <p class="mb-4 text-xs leading-relaxed text-[#A4A899]">
+              Jejak inferensi <code class="font-mono text-[#E5E7DF]">S04</code>, peta 81 aturan, dan sensitivitas <code class="font-mono text-[#E5E7DF]">X2</code> baca-saja.
+            </p>
+            <span class="inline-flex min-h-11 w-full items-center justify-center border border-[#303229] bg-[#252720] px-4 text-xs font-semibold text-[#E5E7DF]">
+              Tautan Lab Streamlit
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

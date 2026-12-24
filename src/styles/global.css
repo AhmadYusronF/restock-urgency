@@ -1,0 +1,292 @@
+@import "@fontsource/crimson-pro/600.css";
+@import "@fontsource/crimson-pro/700.css";
+@import "@fontsource/commissioner/400.css";
+@import "@fontsource/commissioner/500.css";
+@import "@fontsource/commissioner/600.css";
+@import "@fontsource/commissioner/700.css";
+@import "@fontsource/spline-sans-mono/400.css";
+@import "@fontsource/spline-sans-mono/500.css";
+@import "@fontsource/spline-sans-mono/600.css";
+@import "tailwindcss";
+
+@theme {
+  /* Dark Editorial Surface Tier */
+  --color-ground: #151613;
+  --color-on-ground: #E5E7DF;
+  --color-surface: #1D1F1A;
+  --color-surface-elevated: #252720;
+  --color-border-dark: #303229;
+  --color-text-muted: #A4A899;
+
+  /* Brand & Semantic Accents */
+  --color-lime: #B5CC45;
+  --color-lime-ink: #151613;
+  --color-lime-muted: #78883A;
+  --color-olive-dark: #30391B;
+
+  --color-warning: #F5B841;
+  --color-warning-bg: #2B2416;
+  --color-warning-border: #5A461C;
+
+  --color-error: #FF897D;
+  --color-error-bg: #331B19;
+  --color-error-border: #692B26;
+
+  /* Bone-White Analytical Monograph Tier */
+  --color-paper: #F6F4EC;
+  --color-paper-alt: #EFEAE0;
+  --color-paper-ink: #1E201B;
+  --color-paper-muted: #4E5246;
+  --color-paper-border: #D6D2C4;
+  --color-paper-green: #1F5E34;
+  --color-paper-amber: #7A4F08;
+
+  /* Three-Role Typography Pairing */
+  --font-serif: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-on-ground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-ground);
+    color: var(--color-on-ground);
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-lime-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+  }
+
+  .band-paper :focus-visible {
+    outline-color: var(--color-paper-green);
+  }
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Crisp hairline header transition */
+.site-header {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms cubic-bezier(0.2, 0, 0, 1),
+    backdrop-filter 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(21, 22, 19, 0.94);
+  border-bottom-color: var(--color-border-dark);
+  backdrop-filter: blur(10px);
+}
+
+/* Sleek 2px header scroll progress hairline */
+.header-progress-bar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Hero stagger baseline & one-shot reveal baseline */
+[data-hero-reveal],
+[data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-ready [data-hero-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* ======================================================================= */
+/* Interactive 3-Phone Matte Android Fan                                   */
+/* ======================================================================= */
+.hero-phone-frame {
+  width: 238px;
+  height: 478px;
+  border-radius: 30px;
+  border: 1px solid #303229;
+  background-color: #151613;
+  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.72), 0 0 0 4px #1D1F1A;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-phone-frame--shot {
+  padding: 0;
+}
+
+.hero-phone-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-phone-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 300ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform, opacity;
+  --fan-parallax-x: 0px;
+}
+
+.hero-phone-card[data-slot="center"] {
+  z-index: 30;
+  opacity: 1;
+  cursor: default;
+  transform: translate(-50%, -50%) translateX(0px) rotate(0deg) scale(1);
+}
+
+.hero-phone-card[data-slot="left"] {
+  z-index: 15;
+  opacity: 0.65;
+  transform: translate(-50%, -50%) translateX(calc(-102px - var(--fan-parallax-x))) rotate(-8deg) scale(0.84);
+}
+
+.hero-phone-card[data-slot="right"] {
+  z-index: 10;
+  opacity: 0.65;
+  transform: translate(-50%, -50%) translateX(calc(102px + var(--fan-parallax-x))) rotate(8deg) scale(0.84);
+}
+
+.hero-phone-card[data-slot="left"]:hover,
+.hero-phone-card[data-slot="right"]:hover {
+  opacity: 0.85;
+}
+
+/* Mobile (< 768px): render only the active centered phone */
+@media (max-width: 767px) {
+  .hero-phone-frame {
+    width: 244px;
+    height: 490px;
+  }
+
+  .hero-phone-card[data-slot="left"],
+  .hero-phone-card[data-slot="right"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+
+  .hero-phone-card[data-slot="center"] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Pill switcher matching Flutter floating bottom navbar */
+.hero-pill-btn {
+  color: #E5E7DF;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.hero-pill-btn:hover {
+  color: #B5CC45;
+}
+
+.hero-pill-btn.is-active {
+  background-color: #B5CC45;
+  color: #151613;
+}
+
+/* Lenis smooth scrolling compatibility */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Reduced-motion hard guarantee */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-hero-reveal],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-phone-card {
+    transition: none !important;
+    --fan-parallax-x: 0px !important;
+  }
+
+  .s04-bar-fill {
+    transform: scaleX(1) !important;
+  }
+
+  .s04-chapter-card {
+    opacity: 1 !important;
+  }
+}

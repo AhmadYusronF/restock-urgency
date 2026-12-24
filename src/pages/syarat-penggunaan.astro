@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../data/s04-static';
+---
+
+<BaseLayout
+  title="Syarat Penggunaan (ToS) — Restock Urgency"
+  description="Syarat Penggunaan untuk ekosistem Restock Urgency."
+  isSubpage={true}
+>
+  <section class="band-paper min-h-[75vh] bg-[#F6F4EC] pt-28 pb-20 text-[#1E201B]">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-10">
+      <a
+        href="/"
+        class="mb-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#1F5E34] underline underline-offset-4"
+      >
+        ← Kembali ke Beranda
+      </a>
+
+      <h1 class="mb-3 font-serif text-4xl font-bold tracking-tight text-[#1E201B]">
+        Syarat Penggunaan (ToS)
+      </h1>
+
+      <div class="space-y-8 border-t border-[#D6D2C4] pt-8 text-sm leading-relaxed text-[#4E5246]">
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            1. Status Edukasi &amp; Non-Komersial
+          </h2>
+          <p>
+            <strong class="font-semibold text-[#1E201B]">
+              {SITE_META.productName}
+            </strong>{' '}
+            adalah karya{' '}
+            <strong class="font-semibold text-[#1E201B]">
+              Tugas Mata Kuliah Kecerdasan Komputasi
+            </strong>
+            untuk mendemonstrasikan sistem pendukung keputusan berbasis
+            Zero-Order Takagi-Sugeno. Layanan ini bukan produk komersial dan
+            disediakan sebagaimana adanya.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            2. Batas Rekomendasi
+          </h2>
+          <p>
+            Skor 0–100 dan label <em>Tunda Beli</em>, <em>Pertimbangkan</em>,
+            serta
+            <em>Beli Bal</em> semata-mata merupakan indikator urgensi stok
+            secara numerik. Sistem tidak memproses anggaran, harga beli, margin,
+            pemesanan pemasok, maupun saran keuangan.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            3. Ruang Lingkup Barang
+          </h2>
+          <p>
+            Dirancang khusus untuk kebutuhan restock pakaian &amp; bal thrift (
+            <code class="font-mono text-[#1E201B]">pcs / pcs/bln</code>).
+            Pengguna bertanggung jawab menilai kesesuaian konteks barang
+            masing-masing sebelum mengambil keputusan.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-2 font-serif text-2xl font-semibold text-[#1E201B]">
+            4. Peringatan Kepercayaan Rendah (Σα &lt; 0,5)
+          </h2>
+          <p>
+            Apabila kombinasi input menghasilkan kekuatan aktivasi aturan rendah
+            (<code class="font-mono text-[#1E201B]">Σα &lt; 0,5</code>), hasil
+            hanya bersifat ekstrapolasi terbatas dan pengguna sebaiknya
+            memeriksa kondisi stok fisik terlebih dahulu.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

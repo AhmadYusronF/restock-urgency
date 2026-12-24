@@ -1,0 +1,113 @@
+---
+/**
+ * Interactive 3-phone fan showcasing actual Android Studio emulator screenshots
+ * of the Restock Urgency Flutter app (Kalkulator, Riwayat Lokal, Tentang).
+ */
+---
+
+<div
+  id="hero-phone-fan"
+  class="flex w-full flex-col items-center"
+  data-active-phone="kalkulator"
+>
+  <!-- 3-Phone Matte Android Fan Stage -->
+  <div class="hero-fan-stage relative flex h-[488px] w-full max-w-[460px] items-center justify-center sm:h-[516px]">
+    <!-- Phone 2: Riwayat Lokal (default back-left) -->
+    <div
+      class="hero-phone-card"
+      data-phone="riwayat"
+      data-slot="left"
+      role="tabpanel"
+      aria-label="Pratinjau layar Riwayat Lokal"
+    >
+      <div class="hero-phone-frame hero-phone-frame--shot">
+        <img
+          src="/images/app-riwayat.png"
+          alt="Tangkapan layar aplikasi Restock Urgency — tab Riwayat Lokal"
+          width="480"
+          height="1000"
+          loading="eager"
+          decoding="async"
+          class="hero-phone-shot"
+        />
+      </div>
+    </div>
+
+    <!-- Phone 1: Kalkulator (default active, front center) -->
+    <div
+      class="hero-phone-card"
+      data-phone="kalkulator"
+      data-slot="center"
+      role="tabpanel"
+      aria-label="Pratinjau layar Kalkulator"
+    >
+      <div class="hero-phone-frame hero-phone-frame--shot">
+        <img
+          src="/images/app-kalkulator.png"
+          alt="Tangkapan layar aplikasi Restock Urgency — tab Kalkulator dengan sampel S04 (55 pcs, 120 pcs/bln, 7, Normal)"
+          width="480"
+          height="1000"
+          loading="eager"
+          decoding="async"
+          class="hero-phone-shot"
+        />
+      </div>
+    </div>
+
+    <!-- Phone 3: Tentang (default back-right) -->
+    <div
+      class="hero-phone-card"
+      data-phone="tentang"
+      data-slot="right"
+      role="tabpanel"
+      aria-label="Pratinjau layar Tentang"
+    >
+      <div class="hero-phone-frame hero-phone-frame--shot">
+        <img
+          src="/images/app-tentang.jpg"
+          alt="Tangkapan layar aplikasi Restock Urgency — tab Tentang, Privasi & Legal, serta Info Versi"
+          width="480"
+          height="1000"
+          loading="eager"
+          decoding="async"
+          class="hero-phone-shot"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact 3-Tab Pill Switcher (styled like Flutter floating bottom navbar) -->
+  <div
+    class="mt-4 inline-flex items-center gap-1 rounded-full border border-[#303229] bg-[#252720] p-1"
+    role="tablist"
+    aria-label="Pilih layar pratinjau aplikasi"
+  >
+    <button
+      type="button"
+      role="tab"
+      aria-selected="true"
+      data-phone-tab="kalkulator"
+      class="hero-pill-btn is-active min-h-9 rounded-full px-4 text-xs font-semibold transition-colors"
+    >
+      Kalkulator
+    </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      data-phone-tab="riwayat"
+      class="hero-pill-btn min-h-9 rounded-full px-4 text-xs font-semibold transition-colors"
+    >
+      Riwayat
+    </button>
+    <button
+      type="button"
+      role="tab"
+      aria-selected="false"
+      data-phone-tab="tentang"
+      class="hero-pill-btn min-h-9 rounded-full px-4 text-xs font-semibold transition-colors"
+    >
+      Tentang
+    </button>
+  </div>
+</div>
