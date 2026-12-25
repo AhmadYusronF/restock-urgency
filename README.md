@@ -12,7 +12,6 @@ Sistem pendukung keputusan urgensi *restock* berbasis logika fuzzy Takagi-Sugeno
 | **Lab Streamlit** | `restock-urgency-streamlit` | Workbench inferensi fuzzy interaktif, eksplorasi sensitivitas, evaluasi `33:15` | `https://restock-urgency-app-ljwpqntgmdgnesambpxthe.streamlit.app/` |
 | **APK Android** | `restock-urgency-flutter` | Kalkulator toko *offline-first* dengan riwayat SQLite lokal (`Android 10+`) | `https://github.com/AhmadYusronF/restock-urgency/releases/download/v1.0.0/Restock.Urgency.apk` |
 
-*(Ganti URL di dalam tanda kurung siku di atas setelah setiap repositori dan deployment aktif.)*
 
 ## Apa yang Dilakukan
 
